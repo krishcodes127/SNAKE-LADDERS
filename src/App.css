@@ -1,38 +1,258 @@
-.App {
-  text-align: center;
+/* Basic reset and body */
+:root {
+  --bg: #f3f6f9;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --p1: #d9534f; /* red */
+  --p2: #2b7cff; /* blue */
+  --cell-bg: #fbfdff;
+  --cell-border: #e6eef6;
+  --marker-ladder: #d1f7dc;
+  --marker-snake: #fde7e7;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  font-family: "Poppins", Arial, sans-serif;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.app {
+  min-height: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  padding: 32px 16px;
+}
+
+.card {
+  width: 720px;
+  background: var(--card);
+  padding: 28px 32px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(14, 30, 37, 0.06);
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  font-size: 28px;
+  margin: 0 0 10px 0;
+}
+
+/* top row - turn and legend */
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.turn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.turn-label {
+  margin-right: 6px;
+}
+
+.turn-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-weight: 600;
   color: white;
+  font-size: 13px;
 }
 
-.App-link {
-  color: #61dafb;
+.turn-badge.p1 {
+  background: var(--p1);
+}
+.turn-badge.p2 {
+  background: var(--p2);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.legend {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.p1 {
+  background: var(--p1);
+}
+.legend-dot.p2 {
+  background: var(--p2);
+}
+
+/* Board: 10 rows */
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: transparent;
+  border-radius: 6px;
+  padding: 6px;
+  margin: 6px auto 16px auto;
+}
+
+/* Each row contains 10 cells horizontally */
+.board-row {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+}
+
+/* Each cell */
+.cell {
+  position: relative;
+  height: 56px;
+  background: var(--cell-bg);
+  border: 1px solid var(--cell-border);
+  border-radius: 6px;
+  padding: 6px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+/* small number in corner */
+.cell-number {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+/* marker badges for ladders or snakes */
+.marker {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 11px;
+  padding: 3px 5px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.marker.ladder {
+  background: var(--marker-ladder);
+  color: #1f7a34;
+  border: 1px solid rgba(31, 122, 52, 0.08);
+}
+
+.marker.snake {
+  background: var(--marker-snake);
+  color: #bf2f2f;
+  border: 1px solid rgba(191, 47, 47, 0.08);
+}
+
+/* tokens area bottom-left inside cell */
+.tokens {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+/* token style */
+.token {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: white;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+
+.token-p1 {
+  background: var(--p1);
+}
+
+.token-p2 {
+  background: var(--p2);
+}
+
+/* controls */
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 8px;
+  align-items: center;
+}
+
+button.roll {
+  background: var(--p2);
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button.reset {
+  background: white;
+  color: #374151;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* footer */
+.footer {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.winner {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.winner .loser {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* small responsive */
+@media (max-width: 760px) {
+  .card {
+    width: 92%;
+    padding: 18px;
   }
-  to {
-    transform: rotate(360deg);
+  .cell {
+    height: 46px;
   }
 }
